@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="lock">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -39,7 +39,8 @@ h1{font:800 clamp(2.6rem,7.6vw,6.4rem)/1.05 "Shippori Mincho B1",serif;color:var
 .h-meta b{display:block;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--ink)}
 .h-pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 /* intro */
-.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;animation:iout .7s ease 7s forwards;cursor:pointer}
+html.lock,html.lock body{overflow:hidden;height:100%;overscroll-behavior:none}
+.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;animation:iout .7s ease 7s forwards;cursor:pointer;touch-action:none;overscroll-behavior:contain}
 .intro>div{grid-area:1/1}
 .i1{font:700 clamp(1.4rem,5vw,2.4rem)/1.7 "Shippori Mincho B1",serif;color:var(--ink);opacity:0;animation:fin .7s ease .2s forwards,fout .5s ease 1.9s forwards}
 .i2{opacity:0;animation:fin .01s linear 2.35s forwards,fout .5s ease 4.9s forwards;position:relative}
@@ -306,7 +307,14 @@ if(F){feat.innerHTML=`<div class="wrap f-in">
 const intro=$("intro");
 if(F){$("i2").innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg><p class="k">次回の本丸</p><h2><span>${esc(F.title)}</span>${F.num?`<span class="bl">${esc(F.num)}</span>`:""}</h2><div class="ln"></div><p class="d">${F.y}.${F.m}.${F.d}(${F.wd})<br>${esc(F.venue)}</p>`}
 if(F)$("i3").innerHTML=`<img src="${esc(F.flyer)}" alt="">`;
-const endIntro=()=>{if(intro.isConnected)intro.remove()};
+const stop=e=>e.preventDefault();
+intro.addEventListener("touchmove",stop,{passive:false});
+intro.addEventListener("wheel",stop,{passive:false});
+const keys=e=>{if([" ","ArrowDown","ArrowUp","PageDown","PageUp","Home","End"].includes(e.key))e.preventDefault()};
+addEventListener("keydown",keys);
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+scrollTo(0,0);
+const endIntro=()=>{if(!intro.isConnected)return;intro.remove();document.documentElement.classList.remove("lock");removeEventListener("keydown",keys);scrollTo(0,0)};
 intro.addEventListener("animationend",e=>{if(e.target===intro)endIntro()});
 intro.addEventListener("click",endIntro);
 setTimeout(endIntro,8200);
