@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本丸 このあとのライブ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* VOICE: 本丸2のフライヤー。墨の静けさに、かすれた金の一文字。読むより先に「見て分かる」
+   IDEA: 額装された掛け軸。どの公演も同じ額、本丸3だけ光る(孤立効果)
+   PICTURE: 額縁と円に囲まれた金の「本丸」ロゴ、揺れる本丸3のフライヤー
+   COLOUR and TYPE: 墨#231f1e/くすんだ金/青灰の細罫。見出しShippori Mincho B1、本文Zen Kaku Gothic New
+   LAYOUT: 扉→本丸3→日程一覧→出演者で探す→公演の額(左に要点、右に補足)→追従する本丸3バー */
+:root{color-scheme:dark;--bg:#231f1e;--panel:#2a2524;--deep:#1c1918;--ink:#ece7dd;--sub:#b8b0a5;--gold:#a99f5c;--gold2:#d4c77e;--grey:#a3b2c0;--line:#93a3b2;--hair:#93a3b244;--pink:#e8457a}
+*{box-sizing:border-box;min-width:0}
+img{height:auto}
+html{overflow-x:clip;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.75 "Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.min{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif}
+.bl{font-family:UnifrakturMaguntia,serif;font-weight:400}
+.nw{white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+/* ticker */
+.tick{border-bottom:1.5px solid var(--line);overflow:hidden;white-space:nowrap;color:var(--grey)}
+.tick div{display:inline-flex;gap:48px;padding:8px 0;animation:m 36s linear infinite;will-change:transform;font:700 .875rem "Shippori Mincho B1",serif}
+.tick b{color:var(--gold2)}
+@keyframes m{to{transform:translateX(-50%)}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,5vw,60px);overflow:hidden}
+h1{font:800 clamp(2.6rem,7.6vw,6.4rem)/1.05 "Shippori Mincho B1",serif;color:var(--grey);margin:0;letter-spacing:.02em}
+.rule{height:1.5px;background:var(--line);margin:16px calc(-1*clamp(20px,4vw,56px) - 8%) 16px 0}
+.h-thx{display:block;font:700 clamp(1rem,2.2vw,1.45rem)/1.5 "Shippori Mincho B1",serif;color:var(--gold2);letter-spacing:.04em;margin-bottom:.5em}
+.h-at{font:700 clamp(1.05rem,2.2vw,1.5rem)/1.5 "Shippori Mincho B1",serif;color:var(--grey);margin:0}
+.h-sm{margin:4px 0 0;color:var(--sub);font-size:.95rem}
+.h-meta{display:flex;gap:28px;margin-top:22px;font:700 1rem "Shippori Mincho B1",serif;color:var(--grey);flex-wrap:wrap}
+.h-meta b{display:block;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--ink)}
+.h-pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+/* intro */
+.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;animation:iout .6s ease 5.3s forwards;cursor:pointer}
+.intro>div{grid-area:1/1}
+.i1{font:700 clamp(1.4rem,5vw,2.4rem)/1.7 "Shippori Mincho B1",serif;color:var(--ink);opacity:0;animation:fin .7s ease .2s forwards,fout .5s ease 1.9s forwards}
+.i2{opacity:0;animation:fin .01s linear 2.35s forwards;position:relative}
+.i2 svg{position:absolute;left:50%;top:50%;width:min(78vw,360px);height:auto;transform:translate(-50%,-56%);overflow:visible;pointer-events:none}
+.i2 circle{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 1.6s ease 2.4s forwards}
+.i2 .k{position:relative;font:700 clamp(1rem,3.6vw,1.3rem) "Shippori Mincho B1",serif;color:var(--gold2);letter-spacing:.5em;margin:0 0 .3em .5em;opacity:0;animation:fin .6s ease 2.5s forwards}
+.i2 h2{position:relative;font:800 clamp(4.6rem,22vw,9rem)/1 "Shippori Mincho B1",serif;color:var(--gold2);margin:0;display:flex;justify-content:center;align-items:flex-end;gap:.04em;opacity:0;transform:translateY(18px) scale(.96);letter-spacing:.2em;animation:hin 1s cubic-bezier(.2,.7,.2,1) 2.8s forwards}
+.i2 h2 .bl{color:var(--grey);font-size:1.12em;line-height:.8}
+.i2 .ln{height:1.5px;background:var(--line);width:min(80vw,420px);margin:18px auto 14px;transform:scaleX(0);animation:grow .7s ease 3.3s forwards}
+.i2 .d{position:relative;font:700 clamp(1rem,4vw,1.35rem)/1.6 "Shippori Mincho B1",serif;color:var(--grey);margin:0;opacity:0;animation:fin .6s ease 3.6s forwards}
+.skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:44px;padding:0 16px;background:none;border:1.5px solid var(--hair);color:var(--sub);font:700 .9rem "Hiragino Kaku Gothic ProN",system-ui,sans-serif;cursor:pointer}
+@keyframes fin{to{opacity:1}}@keyframes fout{to{opacity:0}}
+@keyframes hin{to{opacity:1;transform:none;letter-spacing:0}}
+@keyframes grow{to{transform:scaleX(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes iout{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
+/* featured */
+.feat{position:relative;border-block:1.5px solid var(--line);overflow:hidden;background:radial-gradient(55% 75% at 24% 50%,#e8457a38,transparent 70%),var(--bg)}
+.f-in{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.f-stage{position:relative;padding:26px}
+.f-stage::before{content:"";position:absolute;inset:0;border:1.5px solid var(--line)}
+.f-stage::after{content:"";position:absolute;width:60%;aspect-ratio:1;border:1.5px solid var(--line);border-radius:50%;right:-14%;top:-12%;pointer-events:none}
+.f-fly{position:relative;border:0;padding:0;background:none;cursor:zoom-in;display:block;width:100%;transform-origin:50% -60px;animation:sway 5.5s ease-in-out infinite;will-change:transform}
+.f-fly img{display:block;width:100%;height:auto;box-shadow:0 22px 44px #e8457a40}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.f-fly,.tick div{animation:none}}
+.f-tag{margin:0;color:var(--gold2);font:700 .95rem "Shippori Mincho B1",serif;letter-spacing:.08em}
+.f-title{font:800 clamp(4rem,10vw,8rem)/1 "Shippori Mincho B1",serif;color:var(--gold2);margin:6px 0 0;display:flex;align-items:flex-end;gap:.06em}
+.f-title .bl{color:var(--grey);font-size:1.12em;line-height:.8}
+.f-when{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:var(--grey);margin-top:4px}
+.f-when .n{font:700 clamp(2.8rem,6vw,4.6rem)/1 "Shippori Mincho B1",serif}
+.f-when b{font:700 clamp(1.2rem,2.4vw,1.6rem) "Shippori Mincho B1",serif}
+.f-count{display:inline-flex;align-items:baseline;gap:6px;margin:14px 0 18px;padding:6px 16px;border:1.5px solid var(--gold);font:700 1.05rem "Shippori Mincho B1",serif}
+.f-count span{font-size:2.2rem;line-height:1;color:var(--gold2)}
+/* shared detail list */
+.dl{display:grid;grid-template-columns:5.6em minmax(0,1fr);margin:0;border-top:1px solid var(--hair)}
+.dl dt,.dl dd{margin:0;padding:10px 0;border-bottom:1px solid var(--hair)}
+.dl dt{font:700 .875rem/1.9 "Shippori Mincho B1",serif;color:var(--grey)}
+.dl dd{font-weight:700;font-size:1.05rem;line-height:1.6}
+.dl small{display:inline-block;color:var(--sub);font-size:.875rem;font-weight:500;margin-left:6px}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border:1.5px solid var(--gold);background:var(--gold);color:#1a1716;font:800 1.08rem "Shippori Mincho B1",serif;text-decoration:none;transition:background .15s,color .15s}
+.cta:hover{background:transparent;color:var(--gold2)}
+.cta.off{background:transparent;border-color:var(--hair);color:var(--sub);font-size:.95rem;cursor:default}
+/* section heads */
+.sec{display:flex;align-items:center;gap:16px;margin:0 0 6px;font:800 clamp(1.5rem,3.2vw,2.1rem) "Shippori Mincho B1",serif;color:var(--grey)}
+.sec::after{content:"";flex:1;height:1.5px;background:var(--line)}
+.lead{margin:0 0 16px;color:var(--sub);font-size:.95rem}
+/* schedule index */
+.idx{padding-block:clamp(40px,6vw,72px) 0}
+.idx ol{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--line)}
+.idx li a{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--hair);text-decoration:none;min-height:56px}
+.idx li a:hover{background:#ffffff08}
+.idx .d{font:700 1.25rem "Shippori Mincho B1",serif;color:var(--grey);white-space:nowrap}
+.idx .d small{font-size:.8rem;margin-left:2px}
+.idx .t{font-weight:700;font-size:1.05rem;line-height:1.4}
+.idx .t small{display:block;color:var(--sub);font-weight:500;font-size:.85rem}
+.idx .c{font:700 .9rem "Shippori Mincho B1",serif;color:var(--sub);white-space:nowrap}
+.idx li.hl a{background:linear-gradient(90deg,#e8457a26,transparent 70%)}
+.idx li.hl .t{color:var(--gold2)}
+.idx li.hl .c{color:var(--gold2)}
+/* finder */
+.finder{padding-block:clamp(40px,6vw,72px) 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 .95rem "Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.chip span{font:700 1.1rem "Shippori Mincho B1",serif;color:var(--gold2)}
+.chip[aria-pressed=true]{background:var(--grey);border-color:var(--grey);color:#1a1716}
+.chip[aria-pressed=true] span{color:#1a1716}
+/* cards */
+main{padding-block:clamp(36px,5vw,56px) 24px;display:flex;flex-direction:column;gap:clamp(40px,6vw,72px)}
+.live{border:1.5px solid var(--line);background:var(--panel)}
+.live.past{opacity:.45}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:16px clamp(16px,3vw,28px) 14px;border-bottom:1.5px solid var(--line)}
+.date{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;color:var(--grey)}
+.date .n{font:700 clamp(3rem,7vw,4.6rem)/.95 "Shippori Mincho B1",serif}
+.date b{font:700 clamp(1.15rem,2.4vw,1.5rem) "Shippori Mincho B1",serif}
+.left{text-align:right;font:700 .9rem/1.2 "Shippori Mincho B1",serif;color:var(--sub);white-space:nowrap}
+.left span{display:block;font-size:clamp(2rem,4vw,2.8rem);line-height:1;color:var(--ink)}
+.body{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+.flyer{border:0;border-right:1.5px solid var(--line);padding:18px;background:var(--deep);cursor:zoom-in;display:block}
+.flyer img{display:block;width:100%;height:auto}
+.flyer small{display:block;margin-top:8px;color:var(--sub);font-size:.8rem;text-align:center}
+.info{padding:20px clamp(16px,3vw,28px) clamp(18px,3vw,26px);display:flex;flex-direction:column;gap:16px}
+.ttl h2{font:800 clamp(1.7rem,4vw,2.6rem)/1.2 "Shippori Mincho B1",serif;margin:0;color:var(--ink);text-wrap:balance}
+.ttl p{margin:4px 0 0;color:var(--sub);font-size:.95rem;line-height:1.6}
+.thumb{display:none}
+.today{margin:0;font-size:.95rem;line-height:1.7}
+.today b{color:var(--gold2);font-weight:700;border-bottom:1.5px solid var(--gold);margin-right:8px;white-space:nowrap}
+.today span{color:var(--grey);font:700 .85rem "Shippori Mincho B1",serif;margin-right:8px}
+details{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;font:700 .95rem "Shippori Mincho B1",serif;color:var(--grey)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;color:var(--gold2)}
+details[open] summary::after{content:"−"}
+.castlist{padding:0 0 14px;line-height:2}
+.castlist b{font-weight:500;white-space:nowrap}
+.castlist b.me{color:var(--gold2);font-weight:700;border-bottom:1.5px solid var(--gold)}
+.castlist i{font-style:normal;color:var(--line);padding:0 6px;opacity:.6}
+.castlist .grp{margin:0 0 10px}
+.castlist .grp span{display:block;font:700 .85rem "Shippori Mincho B1",serif;color:var(--grey)}
+.castlist .note{font-size:.85rem;color:var(--sub);margin:4px 0 0}
+.tbd{margin:0;color:var(--sub);font-size:.95rem}
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#1a1716f2;border-top:1.5px solid var(--gold);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar a{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:10px max(4vw,16px);text-decoration:none;min-height:64px}
+.bar img{width:36px;height:50px;object-fit:cover;flex:none}
+.bar .bt{flex:1;line-height:1.35}
+.bar .bt b{display:block;font:800 1.05rem "Shippori Mincho B1",serif;color:var(--gold2)}
+.bar .bt span{font-size:.85rem;color:var(--sub)}
+.bar .bc{font:700 .85rem "Shippori Mincho B1",serif;color:var(--ink);white-space:nowrap;text-align:right}
+.bar .bc span{font-size:1.5rem;color:var(--gold2)}
+footer{border-top:1.5px solid var(--line);margin-top:24px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px 28px;color:var(--sub);font-size:.875rem}
+.lb{position:fixed;inset:0;background:#141211f2;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%}
+.x{position:absolute;top:12px;right:12px;width:52px;height:52px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:26px;cursor:pointer}
+@media(max-width:760px){
+.hero{grid-template-columns:minmax(0,1fr) 38%;gap:14px;align-items:start}
+.h-pic{grid-column:2;grid-row:1}
+.h-txt{display:contents}
+.h-txt h1{grid-column:1;grid-row:1;align-self:center;font-size:12vw;letter-spacing:0}
+.h-thx{font-size:.9rem}
+.h-rest{grid-column:1/-1}
+.rule{margin-right:0}
+.f-in{grid-template-columns:1fr}.f-stage{max-width:300px;width:100%;margin:0 auto}
+.body{grid-template-columns:1fr}
+.flyer{display:none}
+.thumb{display:block;float:right;width:92px;margin:2px 0 6px 14px;border:0;padding:0;background:none;cursor:zoom-in}
+.thumb img{display:block;width:100%;border:1px solid var(--hair)}
+.thumb small{display:block;font-size:.72rem;color:var(--sub);text-align:center;margin-top:2px}
+.idx li a{grid-template-columns:5.2em minmax(0,1fr) auto;gap:10px}
+.idx .d{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+ <div class="i1">ご来場いただき、<br>ありがとうございました！</div>
+ <div class="i2" id="i2"></div>
+ <button class="skip" id="skip">スキップ</button>
+</div>
+<header class="wrap hero">
+ <div class="h-txt">
+  <h1><span class="h-thx">ご来場いただき、<br>ありがとうございました！</span>次の出陣</h1>
+  <div class="h-rest">
+   <div class="rule"></div>
+   <p class="h-at">本丸2 出演者の告知まとめ</p>
+   <p class="h-sm">今日の出演者が次に出るライブを集めました。気になる公演はぜひ予約を。</p>
+   <div class="h-meta"><div>掲載<b id="cnt"></b></div><div>次の公演まで<b id="next"></b></div></div>
+  </div>
+ </div>
+ <div class="h-pic"><img src="honmaru_logo.jpg" alt="本丸のロゴ" width="640" height="640" fetchpriority="high"></div>
+</header>
+
+<section class="feat" id="honmaru3" aria-label="主催ライブ 本丸3"></section>
+
+<section class="wrap idx" aria-label="日程一覧">
+ <h2 class="sec">日程一覧</h2>
+ <p class="lead">タップするとその公演の詳細へ移動します。</p>
+ <ol id="idx"></ol>
+</section>
+
+<section class="wrap finder" aria-label="今日の出演者から探す">
+ <h2 class="sec">今日の出演者から探す</h2>
+ <p class="lead">名前をタップすると、その組が出るライブだけを表示します。</p>
+ <div class="chips" id="chips"></div>
+</section>
+
+<main class="wrap" id="list"></main>
+<footer><div class="wrap"><span>フライヤーはタップで拡大</span><span>掲載ライブは随時追加</span></div></footer>
+
+<div class="bar" id="bar" aria-hidden="true"></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="フライヤー拡大">
+<button class="x" id="lbx" aria-label="閉じる">×</button>
+<img id="lbimg" alt="">
+</div>
+
+<script>
+{
+const LIVES=[
+ {id:"hakobune5",title:"箱舟 vol.5",sub:"",date:"2026-12-02",open:"18:45",start:"19:00",end:"",
+  venue:"下北沢サンガイノリバティ",area:"下北沢",price:"500円(当日支払い)+カンパ制",flyer:"hakobune.jpg",
+  ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/535720"},
+  cast:["小岩井大解散","ハクウト","ももかすずか","洋服の青山テルマ","ラリー写真館","リスボン","カルガルマ","さかなの乱","SUDA疾風伝","逃避行","んたまちん","カンタカンタービレ","暮らしに華を","誕生石","光","ヨタバナシ","ワタナベ・アーマード・ナイト","コーガン投げ"]},
+ {id:"kuuki2",title:"空気の読めない食事会2",sub:"KYS×ナイフとフォーク 合同ライブ",date:"2026-12-05",open:"18:45",start:"19:00",end:"21:00予定",
+  venue:"中野シアターかざあな",area:"中野",price:"無料",flyer:"kuuki2.jpg",
+  ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/537792"},
+  cast:["大気圏","翔","森木林ロナウド","翡翠トンネル","かいじゅう","青原一花","クロヤナギ4世","デジタルチョコミント","爆弾メンチ","くちびるにほくろ","ヨタバナシ","まふぃあ","まだお眼鏡に敵わん","反反反","メトリズム","1分爆弾","デラウェア"],castNote:"出演者は変更になる可能性があります"},
+ {id:"kamitachinu",title:"神立ちぬ",sub:"神奈川大学KYS×立正大学マスカット 対決ライブ",date:"2026-12-09",open:"18:45",start:"19:00",end:"",
+  venue:"中野 Studio twl",area:"中野",price:"無料・カンパ制",flyer:"kamitachinu.jpg",
+  ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/537159"},
+  groups:[{name:"神奈川大学KYS",cast:["梵土産","村田八分","反反反","デラウェア","まふぃあ","白線大魔王","三日月","メトリズム"]},
+   {name:"立正大学マスカット",cast:["ビンタ制作会社","嬉々悶々","ナウシカのやつ","情けないぜ","ジャスミン","致命的","さばなんでしゅ","炊き込みご飯"]}]},
+ {id:"gigakyoran3",title:"ギガ狂騒曲3",sub:"上智大学SCS×創価大学落語研究会×神奈川大学KYS 3サークル対決ライブ",date:"2026-12-12",open:"18:45",start:"19:00",end:"21:00予定",
+  venue:"中野Vスタジオ",area:"中野",price:"無料・カンパ制",flyer:"gigakyoran3.jpg",
+  ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/541035"},
+  groups:[{name:"神奈川大学KYS",cast:["メトリズム","みなとみない","クレバー神社","反反反","ヨタバナシ","梵土産"]},
+   {name:"上智大学SCS",cast:["のわき","逆光","高菜そんなバカな","一角獣","奥座敷カイル","裏千家"]},
+   {name:"創価大学落語研究会",cast:["パラドクス","KOBA","この道","星屑さんでーず","するがもの","雨天決行"]}]},
+ {id:"taiman3",title:"タイマン3",sub:"OPMCで対戦相手を指名するタイマン対決ライブ",date:"2026-12-17",open:"18:30",start:"18:45",end:"21:15頃",
+  venue:"池袋西口GEKIBA",area:"池袋",price:"500円(当日会場払い)+カンパ制",flyer:"taiman3.jpg",
+  ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/541411"},
+  cast:["能率ランク","うさぎラビット","ピンチコック","銀閣寺","ミラクルST計画","凪羽","立直平和","軌跡","ファルシー","カレーのルール","洋服の青山テルマ","おかしい","ぶび","上下する","リョウザンパク","希望マリア"]},
+ {id:"honmaru3",title:"本丸",num:"3",date:"2027-01-14",open:"18:45",start:"19:00",end:"",
+  venue:"早稲田クローバースタジオ",area:"早稲田",price:"無料・カンパ制",flyer:"honmaru3.jpg",ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/543001"},cast:[],featured:true}
+];
+const TODAY=["ヨタバナシ","イエローキーパー","猿渡","鉄☆ミルク","能率ランク","太陽にほえろ","良い天ぷら","人生は通り雨","ゴマグラ","偽ビートルズ","アッチェレランド","VSユウイチ","ひるやすみ","ギャップ"];
+const norm=s=>String(s).normalize("NFKC").replace(/[\s☆★!！・]/g,"").toLowerCase();
+const TN=new Set(TODAY.map(norm));
+const isToday=c=>TN.has(norm(c));
+const WD="日月火水木金土";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date(Date.now()+9*3600e3);
+const today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+const rows=LIVES.map(l=>{const [y,m,d]=l.date.split("-").map(Number);const t=Date.UTC(y,m-1,d);
+ return {...l,full:l.title+(l.num||""),cast:l.groups?l.groups.flatMap(g=>g.cast):l.cast,y,m,d,t,wd:WD[new Date(t).getUTCDay()],diff:Math.round((t-today)/864e5)}})
+ .sort((a,b)=>(a.diff<0)-(b.diff<0)||a.t-b.t);
+const up=rows.filter(r=>r.diff>=0);
+let pick=null;
+const $=id=>document.getElementById(id);
+const until=n=>n===0?"本日":n===1?"明日":n+"日";
+$("cnt").textContent=up.length+"公演";
+$("next").textContent=up.length?until(up[0].diff):"—";
+
+
+
+const nm=c=>isToday(c)?`<b class="me">${esc(c)}</b>`:`<b>${esc(c)}</b>`;
+const dl=r=>`<dl class="dl"><dt>開場/開演</dt><dd><span class="nw">${esc(r.open)} / ${esc(r.start)}</span>${r.end?`<small class="nw">終演 ${esc(r.end)}</small>`:""}</dd><dt>会場</dt><dd>${esc(r.venue)}</dd><dt>料金</dt><dd>${esc(r.price)}</dd></dl>`;
+const cta=r=>r.ticket?`<a class="cta" href="${esc(r.ticket.url)}" target="_blank" rel="noopener">${esc(r.ticket.label)}<span>→</span></a>`:`<span class="cta off">予約情報は後日お知らせします</span>`;
+const castBlock=r=>{
+ if(!r.cast.length)return `<p class="tbd">出演者は後日発表</p>`;
+ const hit=r.cast.filter(isToday);
+ const list=r.groups?r.groups.map(g=>`<p class="grp"><span>${esc(g.name)}</span>${g.cast.map(nm).join("<i>/</i>")}</p>`).join(""):r.cast.map(nm).join("<i>/</i>");
+ return `${hit.length?`<p class="today"><span>本日の出演者も出演</span>${hit.map(c=>`<b>${esc(c)}</b>`).join("")}</p>`:""}
+ <details${pick?" open":""}><summary>出演者 ${r.cast.length}組を見る</summary><div class="castlist">${list}${r.castNote?`<p class="note">${esc(r.castNote)}</p>`:""}</div></details>`};
+
+/* featured */
+const F=rows.find(r=>r.featured&&r.diff>=0);
+const feat=$("honmaru3");
+if(F){feat.innerHTML=`<div class="wrap f-in">
+ <div class="f-stage"><button class="f-fly" data-src="${esc(F.flyer)}" data-alt="${esc(F.full)} フライヤー" aria-label="${esc(F.full)}のフライヤーを拡大"><img src="m_${esc(F.flyer)}" alt="${esc(F.full)} フライヤー" width="520" height="735"></button></div>
+ <div>
+  <p class="f-tag">主催ライブ ― 次回の本丸</p>
+  <h2 class="f-title"><span>${esc(F.title)}</span>${F.num?`<span class="bl">${esc(F.num)}</span>`:""}</h2>
+  <div class="rule" style="margin-right:0"></div>
+  <div class="f-when"><span class="n">${F.m}/${F.d}</span><b>(${F.wd})</b><span>${F.y}</span></div>
+  <div class="f-count">${F.diff<=1?until(F.diff)+"開催":`開催まで あと<span>${F.diff}</span>日`}</div>
+  ${dl(F)}
+  <dl class="dl" style="border-top:0"><dt>出演</dt><dd>${F.cast.length?F.cast.map(esc).join(" / "):"後日発表"}</dd></dl>
+  <div style="margin-top:18px">${cta(F)}</div>
+ </div></div>`;
+ $("bar").innerHTML=`<a href="#honmaru3"><img src="t_${esc(F.flyer)}" alt="" loading="lazy"><span class="bt"><b>次回の本丸 ― ${esc(F.full)}</b><span>${F.m}/${F.d}(${F.wd}) ${esc(F.venue)}</span></span><span class="bc">${F.diff<=1?until(F.diff):`あと<span>${F.diff}</span>日`}${F.ticket?"<br>TIGETで予約":""}</span></a>`;
+}else{feat.remove();$("bar").remove()}
+
+/* intro */
+const intro=$("intro");
+if(F){$("i2").innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg><p class="k">次回の本丸</p><h2><span>${esc(F.title)}</span>${F.num?`<span class="bl">${esc(F.num)}</span>`:""}</h2><div class="ln"></div><p class="d">${F.y}.${F.m}.${F.d}(${F.wd})<br>${esc(F.venue)}</p>`}
+const endIntro=()=>{if(intro.isConnected)intro.remove()};
+intro.addEventListener("animationend",e=>{if(e.target===intro)endIntro()});
+intro.addEventListener("click",endIntro);
+setTimeout(endIntro,6400);
+/* index */
+$("idx").innerHTML=up.map(r=>`<li${r.featured?' class="hl"':""}><a href="#${esc(r.id)}"><span class="d">${r.m}/${r.d}<small>(${r.wd})</small></span><span class="t">${esc(r.full)}<small>${esc(r.venue)}</small></span><span class="c">${until(r.diff).replace(/日$/,"")}${r.diff>1?"日後":""}</span></a></li>`).join("");
+
+/* cards */
+const render=()=>{if(F)feat.hidden=!!pick;
+ const shown=(pick?rows.filter(r=>r.cast.some(c=>norm(c)===norm(pick))):rows).filter(r=>r!==F);
+ $("list").innerHTML=shown.map(r=>`
+<article class="live${r.diff<0?" past":""}" id="${esc(r.id)}">
+ <div class="head">
+  <div class="date"><span class="n">${r.m}/${r.d}</span><b>(${r.wd})</b></div>
+  <div class="left">${r.diff<0?"<span>終了</span>":r.diff<=1?`<span>${until(r.diff)}</span>開催`:`あと<span>${r.diff}日</span>`}</div>
+ </div>
+ <div class="body">
+  <button class="flyer" data-src="${esc(r.flyer)}" data-alt="${esc(r.full)} フライヤー" aria-label="${esc(r.full)}のフライヤーを拡大"><img src="m_${esc(r.flyer)}" alt="${esc(r.full)} フライヤー" loading="lazy" decoding="async"><small>タップで拡大</small></button>
+  <div class="info">
+   <div class="ttl"><button class="thumb flyer-t" data-src="${esc(r.flyer)}" data-alt="${esc(r.full)} フライヤー" aria-label="${esc(r.full)}のフライヤーを拡大"><img src="t_${esc(r.flyer)}" alt="" loading="lazy" decoding="async"><small>拡大</small></button><h2>${esc(r.full)}</h2>${r.sub?`<p>${esc(r.sub)}</p>`:""}</div>
+   ${dl(r)}
+   ${castBlock(r)}
+   ${cta(r)}
+  </div>
+ </div>
+</article>`).join("");};
+
+const counts=TODAY.map(n=>({n,k:up.filter(r=>r.cast.some(c=>norm(c)===norm(n))).length})).filter(o=>o.k>0);
+const chips=$("chips");
+const drawChips=()=>{chips.innerHTML=`<button class="chip" data-n="" aria-pressed="${!pick}">すべて</button>`+counts.map(o=>`<button class="chip" data-n="${esc(o.n)}" aria-pressed="${pick===o.n}">${esc(o.n)}<span>${o.k}</span></button>`).join("")};
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pick=b.dataset.n||null;drawChips();render();$("list").scrollIntoView({behavior:"smooth",block:"start"})});
+drawChips();render();
+
+/* sticky bar: show after the featured block has scrolled away */
+const bar=$("bar");
+if(bar&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{const e=es[0];bar.classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0&&!pick)});io.observe(feat)}
+
+const lb=$("lb"),img=$("lbimg");
+document.addEventListener("click",e=>{const b=e.target.closest(".flyer,.f-fly,.flyer-t");if(!b)return;img.src=b.dataset.src;img.alt=b.dataset.alt;lb.classList.add("on");$("lbx").focus()});
+const close=()=>lb.classList.remove("on");
+$("lbx").addEventListener("click",close);
+lb.addEventListener("click",e=>{if(e.target===lb)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+/* load only the glyphs this page uses (Japanese webfonts are huge otherwise) */
+const used=[...new Set((document.body.innerText+JSON.stringify(LIVES)+"0123456789()/:・―—本丸次回の出演者見る後日発表開催まであと予約は受付ーお知らせします")
+ .replace(/[\s\u0000-\u001f]/g,""))].sort().join("");
+const addCss=href=>{const l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l)};
+addCss("https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&display=swap&text="+encodeURIComponent(used));
+addCss("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap&text=0123456789");
+}
+</script>
+</body>
+</html>
