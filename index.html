@@ -39,10 +39,14 @@ h1{font:800 clamp(2.6rem,7.6vw,6.4rem)/1.05 "Shippori Mincho B1",serif;color:var
 .h-meta b{display:block;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--ink)}
 .h-pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 /* intro */
-.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;animation:iout .6s ease 5.3s forwards;cursor:pointer}
+.intro{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;text-align:center;padding:24px;animation:iout .7s ease 7s forwards;cursor:pointer}
 .intro>div{grid-area:1/1}
 .i1{font:700 clamp(1.4rem,5vw,2.4rem)/1.7 "Shippori Mincho B1",serif;color:var(--ink);opacity:0;animation:fin .7s ease .2s forwards,fout .5s ease 1.9s forwards}
-.i2{opacity:0;animation:fin .01s linear 2.35s forwards;position:relative}
+.i2{opacity:0;animation:fin .01s linear 2.35s forwards,fout .5s ease 4.9s forwards;position:relative}
+.i3{opacity:0;transform:translateY(28px) scale(.92);animation:fly 1s cubic-bezier(.2,.7,.2,1) 5.3s forwards;position:relative}
+.i3 img{display:block;width:min(66vw,320px,calc((100vh - 120px)/1.414));height:auto;margin:0 auto;box-shadow:0 0 0 1.5px var(--line),0 30px 80px #e8457a66}
+.i3::before{content:"";position:absolute;inset:-18%;background:radial-gradient(closest-side,#e8457a55,transparent);z-index:-1}
+@keyframes fly{to{opacity:1;transform:none}}
 .i2 svg{position:absolute;left:50%;top:50%;width:min(78vw,360px);height:auto;transform:translate(-50%,-56%);overflow:visible;pointer-events:none}
 .i2 circle{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 1.6s ease 2.4s forwards}
 .i2 .k{position:relative;font:700 clamp(1rem,3.6vw,1.3rem) "Shippori Mincho B1",serif;color:var(--gold2);letter-spacing:.5em;margin:0 0 .3em .5em;opacity:0;animation:fin .6s ease 2.5s forwards}
@@ -56,7 +60,7 @@ h1{font:800 clamp(2.6rem,7.6vw,6.4rem)/1.05 "Shippori Mincho B1",serif;color:var
 @keyframes grow{to{transform:scaleX(1)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes iout{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.i2 h2{transform:none;letter-spacing:0}.i2 .ln{transform:none}.i2 circle{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.i3{transform:none}.i2 h2{transform:none;letter-spacing:0}.i2 .ln{transform:none}.i2 circle{stroke-dashoffset:0}}
 /* featured */
 .feat{position:relative;border-block:1.5px solid var(--line);overflow:hidden;background:radial-gradient(55% 75% at 24% 50%,#e8457a38,transparent 70%),var(--bg)}
 .f-in{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px)}
@@ -182,6 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <div class="intro" id="intro" aria-hidden="true">
  <div class="i1">ご来場いただき、<br>ありがとうございました！</div>
  <div class="i2" id="i2"></div>
+ <div class="i3" id="i3"></div>
  <button class="skip" id="skip">スキップ</button>
 </div>
 <header class="wrap hero">
@@ -301,10 +306,11 @@ if(F){feat.innerHTML=`<div class="wrap f-in">
 /* intro */
 const intro=$("intro");
 if(F){$("i2").innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/></svg><p class="k">次回の本丸</p><h2><span>${esc(F.title)}</span>${F.num?`<span class="bl">${esc(F.num)}</span>`:""}</h2><div class="ln"></div><p class="d">${F.y}.${F.m}.${F.d}(${F.wd})<br>${esc(F.venue)}</p>`}
+if(F)$("i3").innerHTML=`<img src="m_${esc(F.flyer)}" alt="">`;
 const endIntro=()=>{if(intro.isConnected)intro.remove()};
 intro.addEventListener("animationend",e=>{if(e.target===intro)endIntro()});
 intro.addEventListener("click",endIntro);
-setTimeout(endIntro,6400);
+setTimeout(endIntro,8200);
 /* index */
 $("idx").innerHTML=up.map(r=>`<li${r.featured?' class="hl"':""}><a href="#${esc(r.id)}"><span class="d">${r.m}/${r.d}<small>(${r.wd})</small></span><span class="t">${esc(r.full)}<small>${esc(r.venue)}</small></span><span class="c">${until(r.diff).replace(/日$/,"")}${r.diff>1?"日後":""}</span></a></li>`).join("");
 
