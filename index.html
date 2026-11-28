@@ -252,6 +252,15 @@ const LIVES=[
   venue:"池袋西口GEKIBA",area:"池袋",price:"500円(当日会場払い)+カンパ制",flyer:"taiman3.jpg",
   ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/541411"},
   cast:["能率ランク","うさぎラビット","ピンチコック","銀閣寺","ミラクルST計画","凪羽","立直平和","軌跡","ファルシー","カレーのルール","洋服の青山テルマ","おかしい","ぶび","上下する","リョウザンパク","希望マリア"]},
+ {id:"tanaka1",title:"トゥルースリーパー田中感謝祭",sub:"トゥルースリーパー田中引退ライブ 1部(チーム対抗)",date:"2027-03-02",open:"13:45",start:"14:00",end:"",
+  venue:"新宿ブリーカー",area:"新宿",price:"無料カンパ制",flyer:"intai.jpg",
+  ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/515259"},
+  groups:[{name:"主催・出演",cast:["トゥルースリーパー田中"]},{name:"チームからし原子力",cast:["とくれんみるく","ショージマン","小川"]},
+   {name:"チームでっかいカナブン",cast:["1分爆弾","ハニュウ","山口樹"]},{name:"チームそういう星のもと",cast:["一般人草野"]}]},
+ {id:"tanaka2",title:"トゥルースリーパー田中引退寄席",sub:"トゥルースリーパー田中引退ライブ 2部(田中が呼びたいコンビを集めた寄席)",date:"2027-03-02",open:"18:45",start:"19:00",end:"",
+  venue:"新宿ブリーカー",area:"新宿",price:"無料カンパ制",flyer:"intai.jpg",
+  ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/515264"},
+  cast:["トゥルースリーパー田中ユニット","小川","ヨタバナシ","良い天ぷら"],castNote:"ほかにも出演者あり(TIGETに個別の記載なし)"},
  {id:"honmaru3",title:"本丸",num:"3",date:"2027-01-14",open:"18:45",start:"19:00",end:"",
   venue:"早稲田クローバースタジオ",area:"早稲田",price:"無料・カンパ制",flyer:"honmaru3.jpg",ticket:{label:"TIGETで予約する",url:"https://tiget.net/events/543001"},cast:[],featured:true}
 ];
@@ -265,7 +274,7 @@ const now=new Date(Date.now()+9*3600e3);
 const today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
 const rows=LIVES.map(l=>{const [y,m,d]=l.date.split("-").map(Number);const t=Date.UTC(y,m-1,d);
  return {...l,full:l.title+(l.num||""),cast:l.groups?l.groups.flatMap(g=>g.cast):l.cast,y,m,d,t,wd:WD[new Date(t).getUTCDay()],diff:Math.round((t-today)/864e5)}})
- .sort((a,b)=>(a.diff<0)-(b.diff<0)||a.t-b.t);
+ .sort((a,b)=>(a.diff<0)-(b.diff<0)||a.t-b.t||a.start.localeCompare(b.start));
 const up=rows.filter(r=>r.diff>=0);
 let pick=null;
 const $=id=>document.getElementById(id);
