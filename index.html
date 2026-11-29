@@ -367,6 +367,11 @@ const chips=$("chips");
 const drawChips=()=>{chips.innerHTML=`<button class="chip" data-n="" aria-pressed="${!pick}">すべて</button>`+counts.map(o=>`<button class="chip" data-n="${esc(o.n)}" aria-pressed="${pick===o.n}">${esc(o.n)}<span>${o.k}</span></button>`).join("")};
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pick=b.dataset.n||null;drawChips();render();$("list").scrollIntoView({behavior:"smooth",block:"start"})});
 drawChips();render();
+/* index links: if the target is filtered out, clear the filter first */
+$("idx").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;e.preventDefault();
+ const id=a.getAttribute("href").slice(1);let el=document.getElementById(id);
+ if(!el||el.hidden||el.offsetParent===null){pick=null;drawChips();render();el=document.getElementById(id)}
+ if(el){el.scrollIntoView({behavior:"smooth",block:"start"});try{history.replaceState(null,"","#"+id)}catch(_){}}});
 
 /* sticky bar: show after the featured block has scrolled away */
 const bar=$("bar");
