@@ -161,6 +161,24 @@ details[open] summary::after{content:"−"}
 .bar .bt span{font-size:.85rem;color:var(--sub)}
 .bar .bc{font:700 .85rem "Shippori Mincho B1",serif;color:var(--ink);white-space:nowrap;text-align:right}
 .bar .bc span{font-size:1.5rem;color:var(--gold2)}
+/* survey */
+.survey{padding-block:clamp(48px,7vw,88px) 8px}
+.sv{position:relative;border:1.5px solid var(--line);background:var(--panel);padding:clamp(20px,4vw,40px);overflow:hidden}
+.sv::after{content:"";position:absolute;width:220px;aspect-ratio:1;border:1.5px solid var(--hair);border-radius:50%;right:-70px;top:-90px;pointer-events:none}
+.sv label{display:block;font:700 1rem "Shippori Mincho B1",serif;color:var(--grey);margin-bottom:8px}
+.sv label b{color:var(--gold2);font-size:.85rem;margin-left:8px}
+.sv textarea{display:block;width:100%;min-height:160px;resize:vertical;padding:14px;background:var(--deep);color:var(--ink);border:1.5px solid var(--line);border-radius:0;font:16px/1.7 "Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif}
+.sv textarea:focus{outline:2px solid var(--gold2);outline-offset:2px}
+.sv .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 18px;color:var(--sub);font-size:.85rem}
+.sv button.send{width:100%;min-height:56px;border:1.5px solid var(--gold);background:var(--gold);color:#1a1716;font:800 1.08rem "Shippori Mincho B1",serif;cursor:pointer}
+.sv button.send:disabled{opacity:.5;cursor:default}
+.sv .msg{margin:14px 0 0;font-weight:700;min-height:1.5em}
+.sv .msg.err{color:#f0a0a0}
+.sv .done{text-align:center;padding:20px 0}
+.sv .done p{margin:0 0 6px;font:800 clamp(1.4rem,4vw,2rem) "Shippori Mincho B1",serif;color:var(--gold2)}
+.sv .done small{color:var(--sub)}
+.sv .again{margin-top:16px;min-height:44px;padding:0 18px;background:none;border:1.5px solid var(--line);color:var(--ink);font:700 .95rem system-ui,sans-serif;cursor:pointer}
+.h-sv{display:inline-flex;align-items:center;gap:8px;margin-top:20px;min-height:44px;padding:0 16px;border:1.5px solid var(--gold);color:var(--gold2);font:700 .95rem "Shippori Mincho B1",serif;text-decoration:none}
 footer{border-top:1.5px solid var(--line);margin-top:24px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px 28px;color:var(--sub);font-size:.875rem}
 .lb{position:fixed;inset:0;background:#141211f2;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
@@ -200,6 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    <div class="rule"></div>
    <p class="h-at">本丸2 出演者の告知まとめ</p>
    <p class="h-sm">今日の出演者が次に出るライブを集めました。気になる公演はぜひ予約を。</p>
+   <a class="h-sv" href="#survey">本丸2の感想を送る ↓</a>
    <div class="h-meta"><div>掲載<b id="cnt"></b></div><div>次の公演まで<b id="next"></b></div></div>
   </div>
  </div>
@@ -221,6 +240,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </section>
 
 <main class="wrap" id="list"></main>
+<section class="wrap survey" id="survey" aria-label="本丸2 アンケート">
+ <h2 class="sec">本丸2 アンケート</h2>
+ <p class="lead">今日の感想をお聞かせください。このページから、そのまま送れます。</p>
+ <div class="sv" id="sv">
+  <form id="svf" novalidate>
+   <label for="sv-text">感想<b>必須</b></label>
+   <textarea id="sv-text" name="entry.1551565200" maxlength="2000" placeholder="面白かった組、印象に残ったネタ、次回への期待など、なんでもどうぞ"></textarea>
+   <div class="row"><span>送信すると取り消せません</span><span id="sv-count">0 / 2000</span></div>
+   <button class="send" type="submit" id="sv-send">送信する</button>
+   <p class="msg" id="sv-msg" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
 <footer><div class="wrap"><span>フライヤーはタップで拡大</span><span>掲載ライブは随時追加</span></div></footer>
 
 <div class="bar" id="bar" aria-hidden="true"></div>
@@ -373,6 +405,23 @@ $("idx").addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");i
  if(!el||el.hidden||el.offsetParent===null){pick=null;drawChips();render();el=document.getElementById(id)}
  if(el){el.scrollIntoView({behavior:"smooth",block:"start"});try{history.replaceState(null,"","#"+id)}catch(_){}}});
 
+/* survey: posts straight into the Google Form */
+{
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSd-f0B4-SMKUcpu3Z7J8h0ZjipIjN221NZ7bc0cXYTmrR1lTQ/formResponse";
+const f=$("svf"),ta=$("sv-text"),btn=$("sv-send"),msg=$("sv-msg"),cnt=$("sv-count");
+const upd=()=>{cnt.textContent=ta.value.length+" / 2000"};
+ta.addEventListener("input",()=>{upd();msg.textContent="";msg.className="msg"});
+f.addEventListener("submit",async e=>{e.preventDefault();
+ const v=ta.value.trim();
+ if(!v){msg.textContent="感想を入力してください";msg.className="msg err";ta.focus();return}
+ btn.disabled=true;btn.textContent="送信中…";msg.textContent="";
+ try{
+  await fetch(FORM,{method:"POST",mode:"no-cors",body:new URLSearchParams({"entry.1551565200":v})});
+  $("sv").innerHTML=`<div class="done"><p>送信しました。ありがとうございます！</p><small>次回の本丸は 1/14(木) 早稲田クローバースタジオ</small><br><button class="again" type="button" id="sv-again">もう一件書く</button></div>`;
+  $("sv-again").addEventListener("click",()=>location.reload());
+ }catch(err){btn.disabled=false;btn.textContent="送信する";msg.textContent="送信できませんでした。電波の良い場所でもう一度お試しください";msg.className="msg err"}
+});
+}
 /* sticky bar: show after the featured block has scrolled away */
 const bar=$("bar");
 if(bar&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{const e=es[0];bar.classList.toggle("on",!e.isIntersecting&&e.boundingClientRect.top<0&&!pick)});io.observe(feat)}
