@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>本丸 ライブ告知</title>
+<title>本丸2 ご来場ありがとうございました</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -30,9 +30,9 @@ a{color:inherit}
 @keyframes m{to{transform:translateX(-50%)}}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,5vw,60px);overflow:hidden}
-h1{font:800 clamp(2.6rem,7.6vw,6.4rem)/1.05 "Shippori Mincho B1",serif;color:var(--grey);margin:0;letter-spacing:.02em}
+h1{font:800 clamp(2rem,4.6vw,4.2rem)/1.25 "Shippori Mincho B1",serif;color:var(--grey);margin:0;letter-spacing:.02em}
 .rule{height:1.5px;background:var(--line);margin:16px calc(-1*clamp(20px,4vw,56px) - 8%) 16px 0}
-.h-thx{display:block;font:700 clamp(1rem,2.2vw,1.45rem)/1.5 "Shippori Mincho B1",serif;color:var(--gold2);letter-spacing:.04em;margin-bottom:.5em}
+.h-thx{display:block;font:800 clamp(1.4rem,3vw,2.2rem)/1.3 "Shippori Mincho B1",serif;color:var(--gold2);letter-spacing:.04em;margin-bottom:.5em}
 .h-at{font:700 clamp(1.05rem,2.2vw,1.5rem)/1.5 "Shippori Mincho B1",serif;color:var(--grey);margin:0}
 .h-sm{margin:4px 0 0;color:var(--sub);font-size:.95rem}
 .h-meta{display:flex;gap:28px;margin-top:22px;font:700 1rem "Shippori Mincho B1",serif;color:var(--grey);flex-wrap:wrap}
@@ -161,6 +161,10 @@ details[open] summary::after{content:"−"}
 .bar .bt span{font-size:.85rem;color:var(--sub)}
 .bar .bc{font:700 .85rem "Shippori Mincho B1",serif;color:var(--ink);white-space:nowrap;text-align:right}
 .bar .bc span{font-size:1.5rem;color:var(--gold2)}
+/* live announcement heading */
+.ann{padding-block:clamp(8px,2vw,16px) clamp(18px,3vw,28px)}
+.big{display:flex;align-items:center;gap:18px;margin:0 0 6px;font:800 clamp(2.4rem,7vw,4.6rem)/1.1 "Shippori Mincho B1",serif;color:var(--grey);white-space:nowrap}
+.big::after{content:"";flex:1;height:1.5px;background:var(--line)}
 /* survey */
 .survey{padding-block:0 clamp(40px,6vw,64px)}
 .sv{position:relative;border:1.5px solid var(--line);background:var(--panel);padding:clamp(20px,4vw,40px);overflow:hidden}
@@ -186,12 +190,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 .lb img{max-width:100%;max-height:100%}
 .x{position:absolute;top:12px;right:12px;width:52px;height:52px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:26px;cursor:pointer}
 @media(max-width:760px){
-.hero{grid-template-columns:minmax(0,1fr) 38%;gap:14px;align-items:start}
-.h-pic{grid-column:2;grid-row:1}
-.h-txt{display:contents}
-.h-txt h1{grid-column:1;grid-row:1;align-self:center;font-size:10vw;letter-spacing:0}
-.h-thx{font-size:.9rem}
-.h-rest{grid-column:1/-1}
+.hero{grid-template-columns:minmax(0,1fr);gap:8px}
+.h-pic{order:-1;width:38%;margin-left:auto}
+.h-txt h1{font-size:10.4vw;letter-spacing:0;margin-top:-18vw}
+.h-thx{font-size:7vw}
 .rule{margin-right:0}
 .f-in{grid-template-columns:1fr}.f-stage{max-width:300px;width:100%;margin:0 auto}
 .body{grid-template-columns:1fr}
@@ -207,24 +209,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
- <div class="i1">ご来場いただき、<br>ありがとうございました！</div>
+ <div class="i1"><span style="color:var(--gold2)">本丸2</span><br>ご来場いただき<br>ありがとうございました！！</div>
  <div class="i2" id="i2"></div>
  <div class="i3" id="i3"></div>
 </div>
 <header class="wrap hero">
  <div class="h-txt">
-  <h1><span class="h-thx">ご来場いただき、<br>ありがとうございました！</span><span class="nw">ライブ告知</span></h1>
-  <div class="h-rest">
-   <div class="rule"></div>
-   <p class="h-at">本丸2 出演者の告知まとめ</p>
-   <p class="h-sm">今日の出演者が次に出るライブを集めました。気になる公演はぜひ予約を。</p>
-  </div>
+  <h1><span class="h-thx">本丸2</span><span class="nw">ご来場いただき</span><br><span class="nw">ありがとう</span><br><span class="nw">ございました！！</span></h1>
+  <div class="h-rest"><div class="rule"></div></div>
  </div>
  <div class="h-pic"><img src="honmaru_logo.jpg" alt="本丸のロゴ" width="640" height="640" fetchpriority="high"></div>
 </header>
 
-<section class="wrap survey" id="survey" aria-label="本丸2 アンケート">
- <h2 class="sec">本丸2 アンケート</h2>
+<section class="wrap survey" id="survey" aria-label="アンケート">
+ <h2 class="sec">アンケート</h2>
  <p class="lead">今日の感想をお聞かせください。このページから、そのまま送れます。</p>
  <div class="sv" id="sv">
   <form id="svf" novalidate>
@@ -235,6 +233,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    <p class="msg" id="sv-msg" role="status" aria-live="polite"></p>
   </form>
  </div>
+</section>
+<section class="wrap ann" aria-label="ライブ告知">
+ <h2 class="big">ライブ告知</h2>
+ <p class="lead">今日の出演者が次に出るライブを集めました。気になる公演はぜひ予約を。</p>
 </section>
 <section class="feat" id="honmaru3" aria-label="主催ライブ 本丸3"></section>
 
