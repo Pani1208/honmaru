@@ -218,7 +218,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    <div class="rule"></div>
    <p class="h-at">本丸2 出演者の告知まとめ</p>
    <p class="h-sm">今日の出演者が次に出るライブを集めました。気になる公演はぜひ予約を。</p>
-   <div class="h-meta"><div>掲載<b id="cnt"></b></div><div>次の公演まで<b id="next"></b></div></div>
   </div>
  </div>
  <div class="h-pic"><img src="honmaru_logo.jpg" alt="本丸のロゴ" width="640" height="640" fetchpriority="high"></div>
@@ -323,8 +322,8 @@ const up=rows.filter(r=>r.diff>=0);
 let pick=null;
 const $=id=>document.getElementById(id);
 const until=n=>n===0?"本日":n===1?"明日":n+"日";
-$("cnt").textContent=up.length+"公演";
-$("next").textContent=up.length?until(up[0].diff):"—";
+
+
 
 
 
