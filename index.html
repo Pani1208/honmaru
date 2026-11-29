@@ -162,7 +162,7 @@ details[open] summary::after{content:"−"}
 .bar .bc{font:700 .85rem "Shippori Mincho B1",serif;color:var(--ink);white-space:nowrap;text-align:right}
 .bar .bc span{font-size:1.5rem;color:var(--gold2)}
 /* survey */
-.survey{padding-block:clamp(48px,7vw,88px) 8px}
+.survey{padding-block:0 clamp(40px,6vw,64px)}
 .sv{position:relative;border:1.5px solid var(--line);background:var(--panel);padding:clamp(20px,4vw,40px);overflow:hidden}
 .sv::after{content:"";position:absolute;width:220px;aspect-ratio:1;border:1.5px solid var(--hair);border-radius:50%;right:-70px;top:-90px;pointer-events:none}
 .sv label{display:block;font:700 1rem "Shippori Mincho B1",serif;color:var(--grey);margin-bottom:8px}
@@ -218,13 +218,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
    <div class="rule"></div>
    <p class="h-at">本丸2 出演者の告知まとめ</p>
    <p class="h-sm">今日の出演者が次に出るライブを集めました。気になる公演はぜひ予約を。</p>
-   <a class="h-sv" href="#survey">本丸2の感想を送る ↓</a>
    <div class="h-meta"><div>掲載<b id="cnt"></b></div><div>次の公演まで<b id="next"></b></div></div>
   </div>
  </div>
  <div class="h-pic"><img src="honmaru_logo.jpg" alt="本丸のロゴ" width="640" height="640" fetchpriority="high"></div>
 </header>
 
+<section class="wrap survey" id="survey" aria-label="本丸2 アンケート">
+ <h2 class="sec">本丸2 アンケート</h2>
+ <p class="lead">今日の感想をお聞かせください。このページから、そのまま送れます。</p>
+ <div class="sv" id="sv">
+  <form id="svf" novalidate>
+   <label for="sv-text">感想<b>必須</b></label>
+   <textarea id="sv-text" name="entry.1551565200" maxlength="2000" placeholder="面白かった組、印象に残ったネタ、次回への期待など、なんでもどうぞ"></textarea>
+   <div class="row"><span>送信すると取り消せません</span><span id="sv-count">0 / 2000</span></div>
+   <button class="send" type="submit" id="sv-send">送信する</button>
+   <p class="msg" id="sv-msg" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
 <section class="feat" id="honmaru3" aria-label="主催ライブ 本丸3"></section>
 
 <section class="wrap idx" aria-label="日程一覧">
@@ -240,19 +252,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </section>
 
 <main class="wrap" id="list"></main>
-<section class="wrap survey" id="survey" aria-label="本丸2 アンケート">
- <h2 class="sec">本丸2 アンケート</h2>
- <p class="lead">今日の感想をお聞かせください。このページから、そのまま送れます。</p>
- <div class="sv" id="sv">
-  <form id="svf" novalidate>
-   <label for="sv-text">感想<b>必須</b></label>
-   <textarea id="sv-text" name="entry.1551565200" maxlength="2000" placeholder="面白かった組、印象に残ったネタ、次回への期待など、なんでもどうぞ"></textarea>
-   <div class="row"><span>送信すると取り消せません</span><span id="sv-count">0 / 2000</span></div>
-   <button class="send" type="submit" id="sv-send">送信する</button>
-   <p class="msg" id="sv-msg" role="status" aria-live="polite"></p>
-  </form>
- </div>
-</section>
 <footer><div class="wrap"><span>フライヤーはタップで拡大</span><span>掲載ライブは随時追加</span></div></footer>
 
 <div class="bar" id="bar" aria-hidden="true"></div>
